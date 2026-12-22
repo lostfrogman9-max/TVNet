@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RinganTV</string>
+    <string name="search">Cari kanal</string>
+    <string name="all_groups">Semua grup</string>
+    <string name="favorites_off">☆ Favorit</string>
+    <string name="favorites_on">★ Favorit</string>
+    <string name="source">Sumber</string>
+    <string name="empty">Belum ada kanal. Buka Sumber untuk menambahkan playlist.</string>
+    <string name="loading">Memuat…</string>
+    <string name="found">%1$d kanal · tekan lama untuk favorit</string>
+    <string name="load">Muat</string>
+    <string name="url">URL playlist M3U</string>
+    <string name="xtream">Akun Xtream</string>
+    <string name="server">Alamat server</string>
+    <string name="user">Nama pengguna</string>
+    <string name="password">Kata sandi</string>
+    <string name="no_picker">Perangkat ini tidak punya pemilih file. Pakai URL.</string>
+    <string name="no_url">Sumber saat ini tidak punya URL untuk disegarkan.</string>
+    <string name="not_playlist">Tidak ada kanal di sumber ini. Periksa alamat atau akunnya.</string>
+    <string name="load_failed">Playlist gagal dimuat</string>
+    <string name="play_failed">Siaran tidak bisa diputar (%1$s)</string>
+    <string-array name="sources">
+        <item>URL playlist M3U</item>
+        <item>Akun Xtream</item>
+        <item>File di perangkat</item>
+        <item>Segarkan sumber sekarang</item>
+        <item>Coba siaran contoh</item>
+    </string-array>
+</resources>

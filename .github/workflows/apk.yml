@@ -1,0 +1,35 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tes inti Rust
+        run: cargo test --locked --manifest-path core/Cargo.toml
+      - name: Kompilasi Rust untuk Android
+        run: ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}" ./build-rust.sh
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      # Kunci uji yang sama dipakai lagi supaya APK baru bisa menimpa yang lama.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: kunci-uji-v1
+      - run: gradle :app:assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RinganTV-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
