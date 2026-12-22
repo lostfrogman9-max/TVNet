@@ -9,6 +9,8 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_USER_HOME: /home/runner/.android
     steps:
       - uses: actions/checkout@v4
       - name: Tes inti Rust
@@ -25,9 +27,11 @@ jobs:
       # Kunci uji yang sama dipakai lagi supaya APK baru bisa menimpa yang lama.
       - uses: actions/cache@v4
         with:
-          path: ~/.android/debug.keystore
-          key: kunci-uji-v1
+          path: /home/runner/.android/debug.keystore
+          key: kunci-uji-v2
       - run: gradle :app:assembleRelease --no-daemon
+      - name: Sidik jari kunci
+        run: keytool -list -keystore "$ANDROID_USER_HOME/debug.keystore" -storepass android | grep SHA-256
       - uses: actions/upload-artifact@v4
         with:
           name: RinganTV-apk
