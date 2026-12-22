@@ -1,0 +1,20 @@
+name: Cek siaran
+on:
+  push:
+    paths: ['app/src/main/assets/indonesia.m3u', '.github/workflows/cek-siaran.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Runner berada di luar Indonesia, jadi GAGAL bisa juga berarti dibatasi wilayah.
+      - run: |
+          grep -v '^#EXTM3U' app/src/main/assets/indonesia.m3u | paste - - | while IFS=$'\t' read -r info url; do
+            if curl -sL -m 20 "$url" | head -c 2000 | grep -aq '#EXTM3U'; then s=OK; else s=GAGAL; fi
+            echo "CEK $s ${info##*,}"
+          done

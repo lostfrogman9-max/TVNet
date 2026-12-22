@@ -6,7 +6,7 @@
     <string name="favorites_off">☆ Favorit</string>
     <string name="favorites_on">★ Favorit</string>
     <string name="source">Sumber</string>
-    <string name="empty">Belum ada kanal. Buka Sumber untuk menambahkan playlist.</string>
+    <string name="empty">Belum ada kanal. Buka Sumber, lalu pilih TV Indonesia gratis.</string>
     <string name="loading">Memuat…</string>
     <string name="found">%1$d kanal · tekan lama untuk favorit</string>
     <string name="load">Muat</string>
@@ -21,6 +21,7 @@
     <string name="load_failed">Playlist gagal dimuat</string>
     <string name="play_failed">Siaran tidak bisa diputar (%1$s)</string>
     <string-array name="sources">
+        <item>TV Indonesia gratis</item>
         <item>URL playlist M3U</item>
         <item>Akun Xtream</item>
         <item>File di perangkat</item>

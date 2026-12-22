@@ -33,6 +33,8 @@ import java.util.concurrent.Executors;
 /** Daftar kanal: cari, saring per grup, favorit, dan kelola sumber. */
 public class MainActivity extends Activity {
     private static final int PICK_FILE = 1;
+    private static final String INDONESIA_URL = "https://raw.githubusercontent.com/"
+            + "lostfrogman9-max/TVNet/main/app/src/main/assets/indonesia.m3u";
 
     /** Satu antrean untuk semua pemuatan, supaya dua sumber tidak saling menimpa. */
     private static final ExecutorService WORKER = Executors.newSingleThreadExecutor();
@@ -186,10 +188,11 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.source)
                 .setItems(options, (dialog, which) -> {
-                    if (which == 0) askUrl();
-                    else if (which == 1) askXtream();
-                    else if (which == 2) pickFile();
-                    else if (which == 3) reload();
+                    if (which == 0) loadIndonesia();
+                    else if (which == 1) askUrl();
+                    else if (which == 2) askXtream();
+                    else if (which == 3) pickFile();
+                    else if (which == 4) reload();
                     else loadSample();
                 })
                 .show();
@@ -263,6 +266,20 @@ public class MainActivity extends Activity {
 
     private void loadUrl(String url) {
         load(target -> Source.download(url, target), url);
+    }
+
+    /** Daftar terbaru dari GitHub; kalau tidak terjangkau, pakai salinan di dalam aplikasi. */
+    private void loadIndonesia() {
+        android.content.res.AssetManager assets = getApplicationContext().getAssets();
+        load(target -> {
+            try {
+                Source.download(INDONESIA_URL, target);
+            } catch (IOException offline) {
+                try (InputStream in = assets.open("indonesia.m3u")) {
+                    Source.copy(in, target);
+                }
+            }
+        }, INDONESIA_URL);
     }
 
     private void loadSample() {
