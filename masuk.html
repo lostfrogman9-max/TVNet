@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Masuk Rintis City</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b4a4f"><link rel="icon" href="ikon-192.png">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font:17px/1.5 system-ui,sans-serif;color:#fff;background:#0b4a4f;text-align:center}main{max-width:380px;width:100%}img{width:96px;height:96px;border-radius:22px}h1{font-size:27px;line-height:1.2;margin:14px 0 6px}p{margin:0 0 20px;color:#d7ebea}a,button{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:700 18px system-ui,sans-serif;background:#ffc629;color:#12353a;text-decoration:none;cursor:pointer}button:disabled{opacity:.6}[hidden]{display:none}:focus-visible{outline:3px solid #fff;outline-offset:3px}</style></head><body>
+<main><img src="ikon-192.png" alt=""><h1 id="j">Masuk ke Rintis City</h1><p id="t">Pilih akun Google-mu, lalu kamu akan kembali ke game.</p><button id="m">Masuk dengan Google</button><a id="k" hidden>Kembali ke game</a></main>
+<script src="config.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+const $=i=>document.getElementById(i),h=/^#([a-f0-9]{32})(u?)(?:p(\d{5}))?$/.exec(location.hash)||[],n=h[1],pk=h[2]?'app.rintiscity.uji':'com.kotarintisan.game';history.replaceState(null,'',location.pathname);
+if(!n){$('t').textContent='Halaman ini dibuka dari aplikasi Rintis City. Buka aplikasinya, lalu tekan Masuk dengan Google.';$('m').hidden=true}
+else try{const a=firebase.initializeApp(window.KOTA_FIREBASE,'masuk').auth();a.languageCode='id';a.setPersistence(firebase.auth.Auth.Persistence.NONE);
+$('m').onclick=async()=>{$('m').disabled=true;try{const g=new firebase.auth.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});const c=(await a.signInWithPopup(g)).credential;a.signOut();
+const u=h[3]?'http://127.0.0.1:'+h[3]+'/?n='+n+'&i='+encodeURIComponent(c.idToken||'')+'&a='+encodeURIComponent(c.accessToken||''):'intent://masuk#Intent;scheme=rintiscity;package='+pk+';S.n='+n+';S.i='+encodeURIComponent(c.idToken||'')+';S.a='+encodeURIComponent(c.accessToken||'')+';end';
+$('k').href=u;$('k').hidden=false;$('m').hidden=true;$('j').textContent='Berhasil masuk';$('t').textContent='Tekan tombol di bawah untuk kembali ke game.';location.href=u}
+catch(e){$('m').disabled=false;$('t').textContent=e.code==='auth/popup-blocked'?'Izinkan jendela pop-up, lalu coba lagi.':'Belum berhasil masuk. Coba lagi.'}}}
+catch(e){$('t').textContent='Tidak bisa memuat. Periksa internetmu, lalu buka lagi dari aplikasi.';$('m').hidden=true}
+</script></body></html>
